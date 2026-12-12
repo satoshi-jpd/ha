@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>BJT 道場 – Luyện 4 kỹ năng</title>
+<meta name="claude:search" content="Trò chơi luyện thi BJT tiếng Nhật thương mại với bốn chế độ: đọc, nghe, nói và viết. Người chơi luyện kính ngữ, cụm từ cố định và từ vựng kinh doanh, có điểm số và chuỗi đúng. Giao diện giống một dojo luyện tập, tương tự ứng dụng flashcard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#1d1b19;--mut:#6b655c;--line:#d9d2c3;--red:#b3261e;--ok:#1f7a4d;--okbg:#dff2e6;--bad:#b3261e;--badbg:#f9dcd9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1816;--card:#25221f;--ink:#f1ece2;--mut:#a39b8d;--line:#3d3833;--red:#ef7b72;--ok:#6fd09b;--okbg:#1e3a2b;--bad:#ef7b72;--badbg:#42221f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1816;--card:#25221f;--ink:#f1ece2;--mut:#a39b8d;--line:#3d3833;--red:#ef7b72;--ok:#6fd09b;--okbg:#1e3a2b;--bad:#ef7b72;--badbg:#42221f;color-scheme:dark}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}button,input{font-family:inherit}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:28px;margin:0;letter-spacing:.04em}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--red);padding-bottom:10px}
+.stat{font-size:14px;color:var(--mut);text-align:right}.stat b{color:var(--ink);font-size:18px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.tabs button{font:inherit;padding:10px 4px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+.tabs button span{display:block;font-size:12px;color:var(--mut)}
+.tabs button.on{border-color:var(--red);background:var(--red);color:#fff}.tabs button.on span{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.q{font-size:21px;line-height:1.9;margin:0 0 6px}.blank{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--red);text-align:center;color:var(--red)}
+.vi{color:var(--mut);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt,.btn{font:inherit;text-align:left;padding:11px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.opt:hover:not(:disabled),.btn:hover{border-color:var(--red)}.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.btn.main{background:var(--red);color:#fff;border-color:var(--red);text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row .btn{flex:1;text-align:center}
+input[type=text]{width:100%;font:inherit;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.fb{margin-top:14px;padding:12px;border-radius:6px;font-size:15px}.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.note{color:var(--mut);font-size:14px;margin-top:6px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--red);border-radius:3px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.big{font-size:44px;text-align:center;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<div class="hd"><h1>BJT 道場</h1><div class="stat">Điểm <b id="sc">0</b> · Chuỗi đúng <b id="st">0</b></div></div>
+<div class="tabs" id="tabs"></div>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+{s:"山田はただいま不在にしております。私から＿＿。",a:"申し伝えます",o:["申し受けます","申し付けます","申し聞かせます"],vi:"Anh Yamada đang vắng, tôi sẽ chuyển lời.",n:"申し受ける = nhận (tiền); 申し付ける・申し聞かせる = hướng xuống cấp dưới. Tiếp nhận yêu cầu thì dùng 承ります."},
+{s:"本件につきまして、ぜひ前向きにご検討＿＿よう、よろしくお願い申し上げます。",a:"いただける",o:["いたす","なさる","もらう"],vi:"Mong ngài vui lòng xem xét việc này.",n:"ご〜いただけますよう = mẫu nhờ vả. もらう quá thân mật."},
+{s:"インバウンドの増加に伴い、飲食業界に新規＿＿企業が多くなっている。",a:"参入",o:["登場","投入","入場"],vi:"Nhiều doanh nghiệp mới gia nhập ngành ăn uống.",n:"新規参入企業 = doanh nghiệp mới gia nhập thị trường."},
+{s:"先日お送りした資料を、部長は＿＿ましたか。",a:"ご覧になり",o:["拝見し","いただき","召し上がり"],vi:"Trưởng phòng đã xem tài liệu tôi gửi chưa?",n:"Hành động của người khác → 尊敬語 ご覧になる. 拝見 là của mình."},
+{s:"明日、御社に＿＿たいと存じます。",a:"伺い",o:["いらっしゃい","おっしゃい","召し上がり"],vi:"Ngày mai tôi xin phép đến công ty quý vị.",n:"Mình đến nhà người khác → 謙譲語 伺う."},
+{s:"社長が＿＿ことを、部下に伝えます。",a:"おっしゃった",o:["申した","申し上げた","いたした"],vi:"Tôi sẽ truyền đạt điều giám đốc đã nói.",n:"Giám đốc nói → 尊敬語 おっしゃる."},
+{s:"お客様、こちらの料理をぜひ＿＿ください。",a:"召し上がって",o:["いただいて","拝見して","伺って"],vi:"Quý khách xin mời dùng món này.",n:"食べる/飲む của khách → 召し上がる."},
+{s:"折り返しご連絡＿＿ます。",a:"いたし",o:["なさい","くださり","いただき"],vi:"Tôi sẽ gọi lại cho quý vị.",n:"ご連絡いたします = khiêm nhường, hành động của mình."},
+{s:"あいにく担当者は席を＿＿おります。",a:"外して",o:["離して","抜けて","出して"],vi:"Rất tiếc người phụ trách đang không có ở chỗ.",n:"席を外しております = cụm cố định khi nghe điện thoại."},
+{s:"新製品の開発に大量の資金を＿＿する。",a:"投入",o:["参入","登場","入場"],vi:"Đổ nhiều vốn vào phát triển sản phẩm mới.",n:"投入 = đưa vốn, nhân lực, sản phẩm vào."},
+{s:"ご確認のほど、よろしくお願い＿＿。",a:"いたします",o:["なさいます","くださいます","いただきます"],vi:"Xin vui lòng kiểm tra giúp.",n:"お願いいたします = khiêm nhường, chủ ngữ là mình."},
+{s:"メールに添付した見積書を＿＿ください。",a:"ご査収",o:["ご拝見","ご覧","ご伺い"],vi:"Xin hãy kiểm nhận bảng báo giá đính kèm email.",n:"ご査収ください = cụm cố định trong email."}
+];
+const M=[["read","読む","Đọc"],["listen","聞く","Nghe"],["speak","話す","Nói"],["write","書く","Viết"]];
+let S={mode:"read",q:[],i:0,sc:0,st:0,done:false,right:0};
+try{S.sc=+localStorage.getItem("bjt_sc")||0}catch(e){}
+const $=id=>document.getElementById(id),sh=a=>[...a].sort(()=>Math.random()-.5);
+const full=d=>d.s.replace("＿＿",d.a);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function start(m){S.mode=m;S.q=sh(D).slice(0,8);S.i=0;S.right=0;S.done=false;draw()}
+function score(ok){S.done=true;if(ok){S.sc+=10+Math.min(S.st,5)*2;S.st++;S.right++}else S.st=0;try{localStorage.setItem("bjt_sc",S.sc)}catch(e){}head()}
+function head(){$("sc").textContent=S.sc;$("st").textContent=S.st;
+$("tabs").innerHTML=M.map(m=>`<button class="${S.mode==m[0]?"on":""}" data-m="${m[0]}">${m[1]}<span>${m[2]}</span></button>`).join("");
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>start(b.dataset.m))}
+function fb(ok,d,extra){return `<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Đúng!":"Chưa đúng."}</b> ${full(d)}<div class="note">${d.n}</div>${extra||""}</div>`}
+function next(){S.i++;draw()}
+function draw(){head();const A=$("app");
+if(S.i>=S.q.length){A.innerHTML=`<div class="card"><div class="big">${S.right>=6?"🎉":"💪"}</div><p style="text-align:center">Bạn đúng ${S.right}/${S.q.length} câu.<br>Tổng điểm: ${S.sc}</p><div class="row"><button class="btn main" id="again">Chơi lại chế độ này</button></div></div>`;$("again").onclick=()=>start(S.mode);return}
+S.done=false;const d=S.q[S.i];
+const bar=`<div class="bar"><i style="width:${S.i/S.q.length*100}%"></i></div>`;
+const nx=`<div class="row"><button class="btn main" id="nx">Câu tiếp</button></div>`;
+const blank=d.s.replace("＿＿",'<span class="blank">　　</span>');
+if(S.mode=="read"){
+A.innerHTML=`${bar}<div class="card"><p class="q">${blank}</p><p class="vi">${d.vi}</p><div class="opts" id="op"></div><div id="r"></div></div>`;
+sh([d.a,...d.o]).forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=(k+1)+"　"+t;b.onclick=()=>{if(S.done)return;const ok=t==d.a;b.classList.add(ok?"ok":"bad");if(!ok)[...$("op").children].find(x=>x.textContent.endsWith(d.a)).classList.add("ok");score(ok);$("r").innerHTML=fb(ok,d)+nx;$("nx").onclick=next};$("op").appendChild(b)})}
+else if(S.mode=="listen"){
+A.innerHTML=`${bar}<div class="card"><p class="vi">Nghe câu tiếng Nhật rồi chọn nghĩa đúng.</p><div class="row"><button class="btn main" id="pl">🔊 Nghe</button><button class="btn" id="sl">🐢 Chậm hơn</button></div><div class="opts" id="op"></div><div id="r"></div></div>`;
+$("pl").onclick=()=>say(full(d));$("sl").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(full(d));u.lang="ja-JP";u.rate=.6;speechSynthesis.speak(u)}catch(e){}};setTimeout(()=>say(full(d)),300);
+const wrong=sh(D.filter(x=>x!==d)).slice(0,3).map(x=>x.vi);
+sh([d.vi,...wrong]).forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{if(S.done)return;const ok=t==d.vi;b.classList.add(ok?"ok":"bad");if(!ok)[...$("op").children].find(x=>x.textContent==d.vi).classList.add("ok");score(ok);$("r").innerHTML=fb(ok,d)+nx;$("nx").onclick=next};$("op").appendChild(b)})}
+else if(S.mode=="speak"){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+A.innerHTML=`${bar}<div class="card"><p class="vi">Đọc to cả câu, điền đúng từ vào chỗ trống:</p><p class="q">${blank}</p><p class="vi">${d.vi}</p><div class="row"><button class="btn" id="pl">🔊 Nghe mẫu</button><button class="btn main" id="mic">🎤 Bắt đầu nói</button></div><div id="heard" class="note"></div><div id="r"></div></div>`;
+$("pl").onclick=()=>say(full(d));
+const self=()=>{$("r").innerHTML=`<div class="fb"><b>Đáp án:</b> ${full(d)}<div class="row"><button class="btn" id="g">Tôi nói đúng</button><button class="btn" id="w">Chưa đúng</button></div></div>`;$("g").onclick=()=>fin(true);$("w").onclick=()=>fin(false)};
+const fin=ok=>{if(S.done)return;score(ok);$("r").innerHTML=fb(ok,d)+nx;$("nx").onclick=next};
+$("mic").onclick=()=>{if(!SR){$("heard").textContent="Trình duyệt chưa hỗ trợ nhận giọng nói, hãy tự chấm.";self();return}
+try{const r=new SR();r.lang="ja-JP";r.onresult=e=>{const t=e.results[0][0].transcript;$("heard").textContent="Nghe được: "+t;fin(t.replace(/\s/g,"").includes(d.a))};r.onerror=()=>{$("heard").textContent="Không dùng được micro ở đây, hãy tự chấm.";self()};r.start();$("heard").textContent="Đang nghe..."}catch(e){self()}}}
+else{
+A.innerHTML=`${bar}<div class="card"><p class="q">${blank}</p><p class="vi">${d.vi}</p><p class="note">Gõ từ còn thiếu bằng tiếng Nhật (hiragana/kanji).</p><input type="text" id="in" autocomplete="off"><div class="row"><button class="btn main" id="ck">Kiểm tra</button><button class="btn" id="hn">Gợi ý</button></div><div id="r"></div></div>`;
+$("hn").onclick=()=>{$("in").placeholder=d.a[0]+"…"};
+const go=()=>{if(S.done)return;const v=$("in").value.trim();if(!v)return;const ok=v==d.a;score(ok);$("r").innerHTML=fb(ok,d,ok?"":`<div class="note">Bạn gõ: ${v.replace(/</g,"&lt;")}</div>`)+nx;$("nx").onclick=next};
+$("ck").onclick=go;$("in").onkeydown=e=>{if(e.key=="Enter"&&!e.isComposing)go()};$("in").focus()}}
+start("read");
+</script>
+</body>
+</html>
